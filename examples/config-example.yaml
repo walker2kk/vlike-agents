@@ -1,0 +1,54 @@
+# vlike-agents 配置示例
+
+# 置信度阈值
+confidence:
+  # 直接执行阈值
+  direct_threshold: 90
+  # 需要提示确认阈值
+  confirm_threshold: 70
+  # 低于这个阈值直接询问用户
+  ask_threshold: 70
+
+# 存储路径
+paths:
+  # 系统配置目录
+  config: "~/.config/vlike-agents"
+  # 专家工作区根目录
+  agents_root: "~/.openclaw/vlike-agents"
+  # 默认开发项目根目录
+  default_projects: "workspace/develop"
+  # 默认知识库根目录
+  default_knowledge: "workspace/knowledge-collection"
+
+# 专家优先级
+# 当重叠时，优先使用哪个来源
+priority:
+  # 角色来源优先级: agency > ecc
+  role: "agency"
+  # 是否自动叠加匹配到的技能
+  auto_overlay_skills: true
+
+# 进化设置
+evolution:
+  # 是否启用自动进化
+  enabled: true
+  # 多少条反馈触发一次优化
+  optimize_after: 10
+  # 是否保留原版，只存增量补丁
+  patch_only: true
+
+# 钩子设置
+hooks:
+  # 默认启用的钩子
+  enabled:
+    - security
+  # pre-execution 钩子
+  pre_execution:
+    - security
+  # post-execution 钩子
+  post_execution: []
+
+# 日志
+logging:
+  level: "info"
+  file: "~/.config/vlike-agents/vlike-agents.log"
